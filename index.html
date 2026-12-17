@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Ingliz tili darajasi testi</title>
+<meta name="claude:search" content="Ingliz tili darajasini (A1–C1) aniqlaydigan 30 savollik test. Foydalanuvchi grammatika va lug‘at bo‘yicha savollarga javob beradi, oxirida ball, CEFR darajasi va daraja bo‘yicha natijalarni ko‘radi. English placement test, level checker.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#16231d;--mute:#5d6e66;--line:#d5dfd9;--acc:#0f6b4f;--accT:#fff;--soft:#e2f0e9;--bad:#b3392f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--card:#18231f;--ink:#e8f1ec;--mute:#9bb0a6;--line:#2a3a33;--acc:#4fc79a;--accT:#06251a;--soft:#1f3329;--bad:#ff8a7d}}
+:root[data-theme="dark"]{--bg:#101815;--card:#18231f;--ink:#e8f1ec;--mute:#9bb0a6;--line:#2a3a33;--acc:#4fc79a;--accT:#06251a;--soft:#1f3329;--bad:#ff8a7d}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 18px 48px}
+h1{font:700 2.1rem/1.15 Georgia,"Times New Roman",serif;margin:0 0 12px;letter-spacing:-.01em}
+h2{font:700 1.45rem/1.3 Georgia,serif;margin:0 0 18px}
+p{margin:0 0 14px;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--acc);color:var(--accT);border:0;border-radius:10px;padding:12px 24px;font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.meta{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);margin-bottom:8px}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.opt{display:block;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:13px 16px;margin-bottom:10px}
+.opt:hover{border-color:var(--acc)}
+.opt.sel{border-color:var(--acc);background:var(--soft);font-weight:600}
+.q{font-size:1.25rem;margin:0 0 18px;font-weight:600}
+.row{display:flex;justify-content:space-between;gap:10px;margin-top:10px}
+.big{font:700 5.5rem/1 Georgia,serif;color:var(--acc);margin:6px 0}
+.lv{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:.95rem}
+.lv b{width:34px}.lv .t{flex:1;height:10px;background:var(--soft);border-radius:6px;overflow:hidden}.lv .t i{display:block;height:100%;background:var(--acc)}.lv span{width:38px;text-align:right;color:var(--mute)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<section id="start" class="card">
+<h1>Ingliz tili darajangizni aniqlang</h1>
+<p>30 ta savol: oddiy (A1) darajadan murakkab (C1) darajagacha. Test taxminan 10 daqiqa oladi. Oxirida ballingiz va darajangiz ko‘rsatiladi.</p>
+<p>Har bir savolda bitta to‘g‘ri javob bor. Bilmagan savolingizda ham taxmin qilib ko‘ring.</p>
+<button class="btn" id="go">Testni boshlash</button>
+</section>
+
+<section id="quiz" class="card hide">
+<div class="meta"><span id="cnt"></span><span id="lvl"></span></div>
+<div class="bar"><i id="pb"></i></div>
+<p class="q" id="q"></p>
+<div id="opts"></div>
+<div class="row"><button class="btn alt" id="prev">Orqaga</button><button class="btn" id="next" disabled>Keyingisi</button></div>
+</section>
+
+<section id="res" class="card hide">
+<h2>Sizning natijangiz</h2>
+<p id="score"></p>
+<div class="big" id="level"></div>
+<h2 id="title" style="margin-bottom:8px"></h2>
+<p id="desc"></p>
+<div id="break" style="margin:20px 0"></div>
+<button class="btn" id="again">Testni qayta topshirish</button>
+</section>
+</main>
+<script>
+var Q=[
+["She ___ a student.",["am","is","are"],1,"A1"],
+["I ___ breakfast every day.",["has","having","have"],2,"A1"],
+["This is ___ apple.",["a","an","the"],1,"A1"],
+["They ___ from Uzbekistan.",["are","is","am"],0,"A1"],
+["What ___ your name?",["do","is","are"],1,"A1"],
+["There ___ two books on the table.",["is","be","are"],2,"A1"],
+["Yesterday I ___ to the market.",["went","go","gone"],0,"A2"],
+["He is ___ than his brother.",["tall","tallest","taller"],2,"A2"],
+["I’m ___ a book right now.",["read","reading","reads"],1,"A2"],
+["We ___ TV when she called.",["watched","watch","were watching"],2,"A2"],
+["How ___ water do you drink a day?",["much","many","few"],0,"A2"],
+["I ___ visit my grandmother tomorrow.",["did","will","am"],1,"A2"],
+["If it rains, we ___ at home.",["stay","will stay","stayed"],1,"B1"],
+["I have lived here ___ 2015.",["for","since","from"],1,"B1"],
+["She asked me where ___.",["do I live","did I live","I lived"],2,"B1"],
+["You ___ wear a seatbelt. It’s the law.",["might","can","must"],2,"B1"],
+["The book ___ by a famous author.",["wrote","was written","is writing"],1,"B1"],
+["I’m not used to ___ up early.",["getting","get","got"],0,"B1"],
+["If I ___ you, I would apologize.",["am","were","was going to be"],1,"B2"],
+["By next year, she ___ her degree.",["will finish","finishes","will have finished"],2,"B2"],
+["He denied ___ the window.",["to break","breaking","break"],1,"B2"],
+["I wish I ___ more time yesterday.",["had","have","had had"],2,"B2"],
+["Hardly ___ arrived when it started to rain.",["we had","had we","did we"],1,"B2"],
+["I can’t ___ with his rude behaviour anymore.",["put up","put on","put off"],0,"B2"],
+["Not only ___ late, but he also forgot the documents.",["he was","did he be","was he"],2,"C1"],
+["The CEO’s statement was deliberately ___, leaving room for interpretation.",["ambitious","ambiguous","ambient"],1,"C1"],
+["Were it not for your help, I ___ the deadline.",["would miss","will miss","would have missed"],2,"C1"],
+["The new policy has ___ widespread criticism.",["drawn","made","done"],0,"C1"],
+["Little ___ he know that the plan would fail.",["does","had","did"],2,"C1"],
+["The theory, ___ many dismissed at first, is now widely accepted.",["who","which","whose"],1,"C1"]
+];
+var LV=[
+["A1","Boshlang‘ich","Siz ingliz tilining eng asosiy so‘z va qoliplarini bilasiz. Kundalik oddiy iboralarni tushunasiz. Keyingi qadam: asosiy zamonlar va 1000 ta eng ko‘p ishlatiladigan so‘zni o‘rganish."],
+["A2","Elementar","Siz oddiy mavzularda (oila, xarid, kundalik ishlar) gaplasha olasiz. Keyingi qadam: o‘tgan va kelasi zamonlarni mustahkamlash, lug‘atni kengaytirish."],
+["B1","O‘rta","Siz tanish mavzularda erkin muloqot qila olasiz va asosiy matnlarni tushunasiz. Keyingi qadam: murakkab gaplar (shart, passiv), ko‘proq o‘qish va tinglash."],
+["B2","O‘rtadan yuqori","Siz ingliz tilida ish va o‘qish uchun yetarli darajada gaplashasiz, murakkab matnlarni tushunasiz. Keyingi qadam: frazal fe’llar, idiomalar va aniq yozuv uslubi."],
+["C1","Ilg‘or","Siz tilni erkin va moslashuvchan ishlatasiz, nozik ma’nolarni ilg‘aysiz. Keyingi qadam: IELTS/TOEFL kabi imtihonlar yoki professional darajadagi mavzular."]
+];
+var a=[],i=0,$=function(x){return document.getElementById(x)};
+function show(id){["start","quiz","res"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
+function render(){
+  var q=Q[i];$("cnt").textContent="Savol "+(i+1)+" / "+Q.length;$("lvl").textContent="Daraja: "+q[3];
+  $("pb").style.width=(i/Q.length*100)+"%";$("q").textContent=q[0];
+  var h=$("opts");h.innerHTML="";
+  q[1].forEach(function(t,k){var b=document.createElement("button");b.className="opt"+(a[i]===k?" sel":"");b.textContent=t;
+    b.onclick=function(){a[i]=k;render()};h.appendChild(b)});
+  $("next").disabled=a[i]===undefined;$("next").textContent=i===Q.length-1?"Natijani ko‘rish":"Keyingisi";
+  $("prev").style.visibility=i===0?"hidden":"visible";
+}
+function finish(){
+  var s=0,by={A1:0,A2:0,B1:0,B2:0,C1:0};
+  Q.forEach(function(q,k){if(a[k]===q[2]){s++;by[q[3]]++}});
+  var idx=s<=8?0:s<=14?1:s<=20?2:s<=26?3:4;
+  $("score").textContent="To‘g‘ri javoblar: "+s+" / "+Q.length+" ("+Math.round(s/Q.length*100)+"%)";
+  $("level").textContent=LV[idx][0];$("title").textContent=LV[idx][1]+" daraja";$("desc").textContent=LV[idx][2];
+  var h="";Object.keys(by).forEach(function(k){h+='<div class="lv"><b>'+k+'</b><div class="t"><i style="width:'+(by[k]/6*100)+'%"></i></div><span>'+by[k]+'/6</span></div>'});
+  $("break").innerHTML=h;show("res");
+}
+$("go").onclick=function(){a=[];i=0;show("quiz");render()};
+$("next").onclick=function(){if(i<Q.length-1){i++;render()}else finish()};
+$("prev").onclick=function(){if(i>0){i--;render()}};
+$("again").onclick=function(){show("start")};
+</script>
+</body>
+</html>
